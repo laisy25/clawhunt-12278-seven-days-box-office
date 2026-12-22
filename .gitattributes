@@ -1,0 +1,5 @@
+# 七日银幕 · 2026 春节档七日：文本统一 LF；图片与 CSV 按原始字节保存（CSV 含 BOM/CRLF 样例）
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.csv binary

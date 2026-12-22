@@ -1,0 +1,76 @@
+{
+  "films": [
+    {
+      "id": "f1",
+      "title": "长夜将明",
+      "genre": "剧情",
+      "rating": 8.9,
+      "director": "沈知远",
+      "tagline": "一桩旧案，在除夕夜重新开口。",
+      "note": ""
+    },
+    {
+      "id": "f2",
+      "title": "山海之间",
+      "genre": "动画",
+      "rating": 8.6,
+      "director": "陆青禾",
+      "tagline": "少年与神兽，翻过九座山。",
+      "note": ""
+    },
+    {
+      "id": "f3",
+      "title": "第七封信",
+      "genre": "爱情",
+      "rating": 7.8,
+      "director": "顾南舟",
+      "tagline": "寄不出的七封信，写给同一个人。",
+      "note": ""
+    },
+    {
+      "id": "f4",
+      "title": "铁轨上的风",
+      "genre": "动作",
+      "rating": 7.5,
+      "director": "白砚",
+      "tagline": "一列失控的货运列车，和一群追风的人。",
+      "note": ""
+    },
+    {
+      "id": "f5",
+      "title": "雾港",
+      "genre": "悬疑",
+      "rating": 7.2,
+      "director": "江渡",
+      "tagline": "雾散之前，没有人知道港口藏着什么。",
+      "note": "初三后撤档"
+    },
+    {
+      "id": "f6",
+      "title": "小满的春天",
+      "genre": "家庭",
+      "rating": 8.1,
+      "director": "苏禾",
+      "tagline": "小满和一只会说话的蜗牛，等一场春雨。",
+      "note": ""
+    },
+    {
+      "id": "f7",
+      "title": "霓虹之下",
+      "genre": "喜剧",
+      "rating": 7.9,
+      "director": "罗一鸣",
+      "tagline": "加班到凌晨三点，生活突然开始讲笑话。",
+      "note": ""
+    },
+    {
+      "id": "f8",
+      "title": "雪落无声",
+      "genre": "文艺",
+      "rating": 8.4,
+      "director": "叶秋白",
+      "tagline": "一场雪，覆盖了小镇所有的秘密。",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 银幕观察 SCREEN OBSERVER (fictional) / ClawHunt #12278 delivery
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Additional grant for AI training, evaluation and adaptation (superseding nothing;
+in addition to the MIT terms above): the copyright holder grants permission to
+use, reproduce, modify, adapt, transform and redistribute the Software and its
+documentation, including for AI model training, evaluation and benchmark
+datasets, and to distribute adapted versions, provided the MIT copyright and
+permission notices are retained. All story content (银幕观察 SCREEN OBSERVER,
+the eight film titles, directors, ratings, box-office figures and copy) is
+fictional and original to this package; no real box-office data, personal data
+or third-party material is included.

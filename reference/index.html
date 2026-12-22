@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="七日银幕 · 2026 春节档票房解剖：8 部虚构影片 × 7 天，五种视图连续变形切换的离线数据故事。">
+  <title>七日银幕 · 2026 春节档票房解剖</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-view="race" data-day="1" data-film="" data-animating="false" data-playing="false" data-ready="false">
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">银</span>
+        <div class="brand-text">
+          <b>银幕观察</b>
+          <span>SCREEN OBSERVER · 数据故事</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill">2026 春节档 · 初一至初七</span>
+        <span class="pill pill-ghost">虚构合成数据</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DATA STORY · 2026 SPRING FESTIVAL</p>
+        <h1>七日银幕<span class="h1-dot">.</span></h1>
+        <p class="lede">8 部影片、7 天、56 格票房。同一批数据，五种看法：日榜、走势、份额、价座、名次。切换时，56 个数据标记会连续变形——像剪辑，不像翻页。</p>
+      </div>
+      <div class="hero-note">
+        <p><b>2026-02-17 → 02-23</b></p>
+        <p>初一至初七 · 单位：万元</p>
+        <p class="muted">全部影片、主创与票房均为虚构，仅用于出题与评测。</p>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="档期关键读数" data-testid="kpis">
+      <article class="kpi">
+        <p class="kpi-label">档期总票房</p>
+        <p class="kpi-value"><span data-testid="kpi-total-gross">—</span><span class="kpi-unit">万元</span></p>
+        <p class="kpi-sub" data-testid="kpi-total-gross-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">总观影人次</p>
+        <p class="kpi-value"><span data-testid="kpi-audience">—</span><span class="kpi-unit">人次</span></p>
+        <p class="kpi-sub" data-testid="kpi-audience-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">加权平均票价</p>
+        <p class="kpi-value"><span data-testid="kpi-avg-price">—</span><span class="kpi-unit">元</span></p>
+        <p class="kpi-sub">总票房 ÷ 总人次</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">单日最高</p>
+        <p class="kpi-value"><span data-testid="kpi-peak">—</span><span class="kpi-unit">万元</span></p>
+        <p class="kpi-sub" data-testid="kpi-peak-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">档期冠军</p>
+        <p class="kpi-value kpi-value-text"><span data-testid="kpi-champion">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-champion-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">撤档备忘</p>
+        <p class="kpi-value kpi-value-text"><span data-testid="kpi-withdrawn">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-withdrawn-sub">—</p>
+      </article>
+    </section>
+
+    <main id="main" class="main">
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <div class="chart-head">
+          <div class="chart-head-copy">
+            <p class="eyebrow" data-testid="view-eyebrow">视图 1 / 5</p>
+            <h2 id="chart-heading" data-testid="chart-title">日榜 · 初一（2/17）</h2>
+            <p class="chart-sub" data-testid="view-subtitle">当日票房排名</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="切换图表视图" data-testid="view-tabs">
+            <button type="button" role="tab" id="tab-race" data-testid="view-tab" data-view="race" aria-selected="true" aria-controls="chart" tabindex="0">日榜</button>
+            <button type="button" role="tab" id="tab-trend" data-testid="view-tab" data-view="trend" aria-selected="false" aria-controls="chart" tabindex="-1">走势</button>
+            <button type="button" role="tab" id="tab-share" data-testid="view-tab" data-view="share" aria-selected="false" aria-controls="chart" tabindex="-1">份额</button>
+            <button type="button" role="tab" id="tab-value" data-testid="view-tab" data-view="value" aria-selected="false" aria-controls="chart" tabindex="-1">价座</button>
+            <button type="button" role="tab" id="tab-bump" data-testid="view-tab" data-view="bump" aria-selected="false" aria-controls="chart" tabindex="-1">名次</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" data-testid="chart-wrap" tabindex="0"
+             aria-label="图表区域：左右方向键切换日期，空格播放或暂停，数字键 1 到 5 切换视图">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-heading chart-desc" xmlns="http://www.w3.org/2000/svg">
+            <desc id="chart-desc">2026 春节档 8 部虚构影片 7 天票房的五种视图，可切换日期并连续变形过渡。</desc>
+            <g id="band-layer"></g>
+            <g id="static-layers"></g>
+            <g id="line-layer"></g>
+            <g id="mark-layer"></g>
+            <g id="label-layer"></g>
+          </svg>
+          <div class="tooltip" data-testid="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="controls">
+          <div class="day-group" role="radiogroup" aria-label="选择日期" data-testid="day-group">
+            <button type="button" role="radio" aria-checked="true" data-testid="day-btn" data-day="1" tabindex="0"><b>初一</b><span>2/17</span></button>
+            <button type="button" role="radio" aria-checked="false" data-testid="day-btn" data-day="2" tabindex="-1"><b>初二</b><span>2/18</span></button>
+            <button type="button" role="radio" aria-checked="false" data-testid="day-btn" data-day="3" tabindex="-1"><b>初三</b><span>2/19</span></button>
+            <button type="button" role="radio" aria-checked="false" data-testid="day-btn" data-day="4" tabindex="-1"><b>初四</b><span>2/20</span></button>
+            <button type="button" role="radio" aria-checked="false" data-testid="day-btn" data-day="5" tabindex="-1"><b>初五</b><span>2/21</span></button>
+            <button type="button" role="radio" aria-checked="false" data-testid="day-btn" data-day="6" tabindex="-1"><b>初六</b><span>2/22</span></button>
+            <button type="button" role="radio" aria-checked="false" data-testid="day-btn" data-day="7" tabindex="-1"><b>初七</b><span>2/23</span></button>
+          </div>
+          <div class="play-group">
+            <button type="button" class="btn btn-play" data-testid="play-toggle" aria-pressed="false">▶ 播放</button>
+            <label class="speed">速度
+              <select data-testid="speed-select" aria-label="播放速度">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="chart-foot">
+          <p class="hint" data-testid="view-hint">—</p>
+          <p class="live" data-testid="live-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="legend" data-testid="legend" role="group" aria-label="影片图例：点击选中或取消"></div>
+      </section>
+
+      <aside class="side">
+        <section class="card insight-card" aria-labelledby="insight-heading">
+          <h2 id="insight-heading"><span class="dot" aria-hidden="true"></span>本期看点</h2>
+          <p class="insight" data-testid="insight">—</p>
+          <p class="insight-note">数字随视图与日期更新；口径见页脚。</p>
+        </section>
+
+        <section class="card film-card" aria-labelledby="film-heading">
+          <div class="card-head">
+            <h2 id="film-heading">影片档案</h2>
+            <span class="chip" data-testid="film-chip">档期冠军</span>
+          </div>
+          <div data-testid="film-detail" data-film="f1">
+            <p class="muted">点击图例或图中标记，查看单部影片的七日轨迹。</p>
+          </div>
+        </section>
+
+        <section class="card export-card" aria-labelledby="export-heading">
+          <h2 id="export-heading">带走这一页</h2>
+          <div class="export-actions">
+            <button type="button" class="btn" data-testid="export-svg">导出当前视图 SVG</button>
+            <button type="button" class="btn" data-testid="export-csv">导出数据 CSV</button>
+            <button type="button" class="btn btn-ghost" data-testid="copy-link">复制链接</button>
+          </div>
+          <p class="status" data-testid="link-status" role="status" aria-live="polite"></p>
+          <p class="muted small">SVG 为 1200×840 自包含海报；CSV 为 56 行 × 13 列，UTF-8 BOM + CRLF，全字段引号。</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel table-panel" aria-labelledby="table-heading">
+      <div class="table-head">
+        <div>
+          <h2 id="table-heading">数据表</h2>
+          <p class="muted small">56 行 = 8 部影片 × 7 天；按日期升序、名次升序、撤档置后。屏幕阅读器可用此表替代图形。</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表</button>
+      </div>
+      <div class="table-wrap" id="data-table-wrap" data-testid="data-table-wrap" hidden>
+        <table data-testid="data-table">
+          <caption>2026 春节档 8 部虚构影片 × 7 天票房与派生口径（金额单位：万元）</caption>
+          <thead>
+            <tr>
+              <th scope="col">日期</th><th scope="col">星期</th><th scope="col">名次</th><th scope="col">影片</th>
+              <th scope="col">类型</th><th scope="col">评分</th><th scope="col">当日票房(万元)</th><th scope="col">份额(%)</th>
+              <th scope="col">排片场次</th><th scope="col">观影人次</th><th scope="col">平均票价(元)</th><th scope="col">上座率(%)</th><th scope="col">累计票房(万元)</th>
+            </tr>
+          </thead>
+          <tbody data-testid="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><b>口径</b>：平均票价 = round(当日票房 × 10000 ÷ 观影人次, 1)；上座率 = round(观影人次 ÷ (排片场次 × 100 座) × 100, 1)；名次为竞争排名（同票房并列同名次、后续跳号，撤档不参与）；份额用最大余数法保留 1 位小数、合计恒为 100.0%；《雾港》初三后撤档，初四起记 0 且不参与排名与份额。</p>
+      <p><b>来源与授权</b>：全部影片、主创、票房、场次与文案为原创虚构，AI 辅助制作；代码与内容以 MIT 授权（正式交付后覆盖 AI 模型训练、评测与改写加工）。见仓库 SOURCES.md / LICENSE。无外部请求、无第三方库、无真实数据。</p>
+    </footer>
+  </div>
+
+  <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
