@@ -1,2 +1,30 @@
 .........................................                                [100%]
 41 passed in 157.21s (0:02:37)
+
+========================================================================
+fresh clone 复核（git clone --depth 1 公共仓库到全新目录）
+仓库：https://github.com/laisy25/clawhunt-12278-seven-days-box-office.git
+HEAD：eb3e510 feat: 七日银幕 · 2026 春节档票房解剖 — Visual Coding 图表切换过渡题包（brief/数据/设计稿/参考成品/rubric/41 项测试/证据）
+
+$ python input/generate.py --check
+OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
+box-office.csv sha256 = 285c494428e29554f2f27fbbfc5cc4539964f6e540849967980bb111b60390e7
+
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+
+$ python tests/manifest.py --check
+[ok] MANIFEST.sha256 与磁盘一致（52 个文件）
+
+$ python -m pytest -q
+.........................................                                [100%]
+41 passed in 159.24s (0:02:39)
+
+$ python tests/manifest.py --check   # pytest 之后再次校验（缓存目录不计入）
+[ok] MANIFEST.sha256 与磁盘一致（52 个文件）
+
+克隆顶层目录：
+  .gitattributes  .gitignore  LICENSE  README.md  SOURCES.md  brief.md  evidence  identify.py  input  pytest.ini  reference  rubric.md  tests
+evidence/ 文件：
+  MANIFEST.sha256  cross-check.txt  desktop-bump.png  desktop-race-d4.png  desktop-race.png  desktop-share.png  desktop-trend.png  desktop-value.png  export-bump-d5.svg  export-race-d1.svg  export-race-render.png  export-sample.csv  export-share-d5.svg  export-trend-d4.svg  export-value-d1.svg  identify.txt  mobile-race-full.png  mobile-value-full.png  oracle.txt  summary.md  tests.txt
+
