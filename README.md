@@ -77,6 +77,24 @@ python -m pytest -q
 
 **验证环境与「干净环境」定义**：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（自带 Chromium 151.0.7922.34，headless）、`offline=True` 断网上下文、全新 clone/解压目录、无额外环境变量与本地缓存。fresh clone 复核（`git clone --depth 1` 到新目录）：`manifest --check`、`generate.py --check`、`make_design.py --check` 与 `python -m pytest -q` 均通过（41 passed）；原文与顶层目录树见 `evidence/tests.txt` 末尾。Linux / macOS、Firefox / WebKit、真机未实跑（见 `SOURCES.md` §5）。
 
+**一步判定（验收方，复制即用）**：
+
+```sh
+git clone https://github.com/laisy25/clawhunt-12278-seven-days-box-office.git && cd clawhunt-12278-seven-days-box-office
+python -m pip install pytest==9.2.0 playwright==1.62.0 pillow
+python -m playwright install chromium
+python input/generate.py --check && python input/design/make_design.py --check && python -m pytest -q && python tests/manifest.py --check
+# 预期末四行：
+# OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
+# [ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+# 41 passed in ...s
+# [ok] MANIFEST.sha256 与磁盘一致（52 个文件）
+```
+
+只做浏览器验收（不装 Python 包）：clone 后直接打开 `reference/index.html`，按 §二「最小启动验收」5 步核对读数与 Network；或运行 `python -m http.server 8045 --bind 127.0.0.1` 后访问 `http://127.0.0.1:8045/reference/`。
+
+**跨环境说明（为什么未跑 Linux/macOS/Firefox/WebKit）**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，因此如实声明未跑而不伪造记录。参考成品为纯静态 HTML/CSS/JS（无平台相关代码）；验收方在 Linux/macOS 复跑只需执行上方「一步判定」命令（Linux 需 `python3`/`pip` 对应解释器），预期同样 `41 passed`；Firefox/WebKit 未纳入自动断言（`tests/` 只驱动 Chromium），若需跨浏览器验收，请以 `reference/index.html` 手动核对 §二 最小验收步骤。
+
 **交付与工期**：仓库已就绪，中标即可验收；正式交付后 24h 内配合验收，2 天内完成 1 轮修订。
 
 ## 五、独立复算与重建
@@ -116,10 +134,11 @@ python tests/manifest.py                            # 重建 evidence/MANIFEST.s
 ```sh
 python identify.py                              # brief / data / key 三列 SHA-256
 python identify.py ../另一个同结构题包          # 若 brief / data / key 相同，打印「匹配」并退出 1
-python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-11679 ../clawhunt-10964 ../clawhunt-12870 ../clawhunt-11272 ../clawhunt-10852 ../clawhunt-10718 ../clawhunt-10014 ../clawhunt-10047 ../clawhunt-12309 ../clawhunt-8439
+# 对 deliveries/ 下全部同批题包（不含本包）逐一比对；bash 用 ../clawhunt-* 通配，或显式列出目录：
+python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*
 ```
 
-`identify.py` 针对本包结构（`brief.md` + `input/data/` 三文件）；跨结构用 `tests/cross_check.py` 做文件级 SHA-256。当前结果：与 `clawhunt-11679`、`clawhunt-10964`、`clawhunt-12870`、`clawhunt-11272`、`clawhunt-10852`、`clawhunt-10718`、`clawhunt-10014`、`clawhunt-10047`、`clawhunt-12309`、`clawhunt-8439` 等逐字节相同的文件为 **0**（见 `evidence/cross-check.txt`）。场景、数据、视图、交互机制与难度来源的差异见 `SOURCES.md` §3；文字改写、换行变化与语义近似需由验收方结合题面与机制人工判断，请只与有权查看的原件比较。
+`identify.py` 针对本包结构（`brief.md` + `input/data/` 三文件）；跨结构用 `tests/cross_check.py` 做文件级 SHA-256。当前结果：与交付时本机可得的 **30 个**同批题包（`../clawhunt-*`，不含本包）逐字节相同的文件为 **0**（见 `evidence/cross-check.txt`，含逐个题包的文件数与相同数）；题面、数据、参考成品、测试与文档均为独立内容。场景、数据、视图、交互机制与难度来源的差异见 `SOURCES.md` §3；文字改写、换行变化与语义近似需由验收方结合题面与机制人工判断，请只与有权查看的原件比较。
 
 ## 八、来源、授权与验证范围
 

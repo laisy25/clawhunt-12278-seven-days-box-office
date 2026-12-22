@@ -19,7 +19,7 @@
 - 测试：`python -m pytest -q` → **41 passed**（原始输出见 `evidence/tests.txt`；含 fresh clone 复核记录）。
 - 数据：`python input/generate.py --check` → 一致（`box-office.csv` SHA-256 `285c494428e29554f2f27fbbfc5cc4539964f6e540849967980bb111b60390e7`）。
 - 设计稿：`python input/design/make_design.py --check` → 与参考成品默认视图逐字节一致（2 个文件）。
-- 清单：`python tests/manifest.py --check` → 与磁盘一致；`identify.py` 三列指纹见 `evidence/identify.txt`；与 11 个同批题包逐字节相同文件 0 个（`evidence/cross-check.txt`）。
+- 清单：`python tests/manifest.py --check` → 与磁盘一致；`identify.py` 三列指纹见 `evidence/identify.txt`；与 30 个同批题包逐字节相同文件 0 个（含全部同批交付包）（`evidence/cross-check.txt`）。
 - 未验证（如实声明）：Linux / macOS、Firefox / WebKit、真机、Docker / 云 CI；屏幕阅读器仅按 ARIA 规范与 DOM 断言验证。
 
 ## 3. 关键读数（独立 oracle 与页面一致）

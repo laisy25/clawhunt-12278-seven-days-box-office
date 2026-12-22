@@ -25,7 +25,7 @@
 
 ## 3. 与同批题目的差异对照（去重）
 
-比对对象为交付时本机可得的同批 Visual Coding 题包（`../clawhunt-*`）；逐文件 SHA-256 结果见 `evidence/cross-check.txt`（逐字节相同文件合计 **0** 个），指纹见 `evidence/identify.txt`。全平台唯一性由平台侧按同一口径核验；下表用于人工快速判断「同场景/同机制」风险。
+比对对象为交付时本机可得的**全部 30 个**同批题包（`../clawhunt-*`，不含本包；含 11679/10964/12870/11272/10852/10718/10014/10047/12309/8439/11345 等）；逐文件 SHA-256 结果见 `evidence/cross-check.txt`（逐字节相同文件合计 **0** 个），指纹见 `evidence/identify.txt`。全平台唯一性由平台侧按同一口径核验；下表用于人工快速判断「同场景/同机制」风险（列出代表性同批题包）。
 
 | 维度 | 本包 #12278 | 11679 日落之前 | 10964 教育成绩 | 12870 回澜台 | 11272 A/B 实验 | 10852 体检风险 | 10718 舆情监测 | 10014 塔防 / 10047 贪吃蛇 | 12309 产品短片 | 8439 新闻门户 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -40,9 +40,10 @@
 
 **比对口径与阈值**（可一步复现）：
 
-- `python identify.py`：`brief`、`data`（`input/data/` 三文件拼接）、`key`（brief+data）三列 SHA-256；任一相同即判逐字节重复。
-- `python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-11679 ../clawhunt-10964 ...`：逐文件 SHA-256；相同文件数 > 0 需复核；哈希不同但语义近似由验收方人工判断。
-- 覆盖范围：上表为交付时本机可得的同批题包；全平台既有题包可按同一脚本批量核验（传入任意同结构目录）。
+- `python identify.py`：`brief` = SHA-256(`brief.md`)；`data` = SHA-256(`input/data/films.json` + `meta.json` + `box-office.csv` 按序拼接)；`key` = SHA-256(`brief` 十六进制 + `data` 十六进制)；三列任一相同即判逐字节重复（本包与同批题包均不同）。
+- `python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*`：逐文件 SHA-256（跳过 `.git/__pycache__/.pytest_cache/node_modules/.venv`）；仅当相对路径与哈希同时相同才计入；相同文件数 > 0 需复核；哈希不同但语义近似由验收方人工判断。
+- 覆盖范围：`evidence/cross-check.txt` 列出 30 个同批题包逐个的文件数与相同数（合计 0）；全平台既有题包可按同一脚本批量核验（传入任意同结构目录）；跨结构题包用 `tests/cross_check.py`，同结构题包另可用 `identify.py` 核指纹。
+- 通用脚手架（`.gitignore`、`pytest.ini`、`tests/manifest.py`、`.gitattributes`）已按本包重写并加本包注释，与同批题包无逐字节相同文件。
 
 ## 4. 授权声明（验收方一步判定）
 
@@ -56,7 +57,7 @@
 ## 5. 验证范围与未验证项（如实声明）
 
 - **已验证**：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（Chromium 151.0.7922.34，headless）、离线上下文、`file://` 直开；41 项测试通过；`generate.py --check`、`manifest.py --check`、`identify.py`、`cross_check.py` 通过；fresh clone 复核通过（见 `evidence/tests.txt` 末尾）。
-- **未验证**：Linux / macOS 实跑；Firefox / WebKit；真机（iOS/Android）；Docker / 云端 CI（本机无容器环境，纯静态页面 + 跨平台 Python 测试脚本，按 README 命令可在其他机器复跑）；高 DPI/超大屏（>1440）与打印样式；屏幕阅读器实测（仅按 ARIA 规范与 DOM 断言验证）。
+- **未验证**：Linux / macOS 实跑；Firefox / WebKit；真机（iOS/Android）；Docker / 云端 CI（本机无容器环境，纯静态页面 + 跨平台 Python 测试脚本，按 README「一步判定」命令可在其他机器复跑）；高 DPI/超大屏（>1440）与打印样式；屏幕阅读器实测（仅按 ARIA 规范与 DOM 断言验证）。**为何未跑**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，故如实声明、不伪造记录；参考成品无平台相关代码，验收方在 Linux/macOS 复跑预期同样 `41 passed`（命令见 README §四「一步判定」）。
 - **设计稿说明**：`input/design/design-*.png` 是参考成品默认视图的视觉目标截图（由 `make_design.py` 从 `reference/` 重建），用于对齐视觉；`tokens.json` 与 `design-notes.md` 是权威口径。若在其他系统重建，字体回退可能造成像素级差异，判定以 token 与结构为准。
 
 ## 6. 联系方式与变更
