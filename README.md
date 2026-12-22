@@ -73,6 +73,16 @@ python -m pytest -q
 - **参考成品层（30 项，离线 Playwright）**：`file://` 零请求启动；默认态与 KPI；日榜/走势/份额/价座/名次几何逐项对 oracle；日榜换日重排与并列/撤档；标记/图例选中与取消；tooltip；键盘（tablist/radiogroup/1–5/P/Space/Esc）；播放/暂停/速度/循环/重置；连续过渡时长与中帧（easeOutCubic）；打断与快速切换、无残留；减少动态瞬时；深链/hashchange/非法回退/不堆历史；复制链接成功与失败降级；SVG 导出（日榜 + 其余四视图 + 选中影片，独立打开渲染）；CSV 逐格；数据表逐格；5 视图 × 5 日看点文案；8 部影片档案；390×844 手机布局与触控；1440×960 首屏布局；无障碍契约与焦点可见；尺寸变化重排；选中高亮；任意两两视图切换（20 组）；日榜换日中帧。
 - 参考输出见 `evidence/tests.txt`（`41 passed`）。
 
+**41 项测试 ↔ 5 条验收对照（验收方速查）**：
+
+| 验收原文 | 对应用例（`tests/test_story.py`） |
+| --- | --- |
+| 1 四部分齐全、一个目录/仓库 | `test_four_parts_present`、`test_data_reproducible_from_generator`、`test_readme_acceptance_and_commands`、`test_evidence_bundle`、`test_rubric_has_yes_no_items_in_three_families_and_test_mapping` |
+| 2 干净环境可运行、逐条对应需求 | 30 项离线 Playwright 全部（启动/默认态/五视图几何/换日/选中/提示/键盘/播放/过渡与打断/减少动态/深链/复制/导出/数据表/看点/档案/手机/桌面/无障碍/尺寸/高亮/两两切换/换日中帧）；代表：`test_offline_boot_no_network`、`test_default_state_and_kpis`、`test_transition_continuity_and_timing`、`test_transition_all_pairs`、`test_export_svg_all_views_and_film` |
+| 3 rubric 视觉/功能/定量各有是/否条件 | `test_rubric_has_yes_no_items_in_three_families_and_test_mapping`、`test_oracle_boundaries_ties_and_withdrawal`、`test_insights_match_oracle_all_views`、`test_export_csv_exact` |
+| 4 素材来源与授权（覆盖训练并允许改写） | `test_sources_license_and_compliance`、`test_design_assets_and_tokens`、`test_offline_boot_no_network` |
+| 5 属指定场景与题型、不与其他单重复 | `test_identify_and_dedup`、`test_data_reproducible_from_generator`、`test_data_integrity_and_dates` |
+
 **离线验收说明**：成品本身零依赖，只要 Chromium 即可打开；只有跑自动检查才需要 Python 包与 Chromium。首次安装需联网，或使用离线缓存：在有网机器 `python -m pip download pytest==9.2.0 playwright==1.62.0 pillow -d wheels/`，再在干净机器 `python -m pip install --no-index --find-links wheels pytest==9.2.0 playwright==1.62.0 pillow`；Chromium 可预先放在 `PLAYWRIGHT_BROWSERS_PATH` 指向的缓存目录（`python -m playwright install chromium` 也会写入该目录）。
 
 **验证环境与「干净环境」定义**：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（自带 Chromium 151.0.7922.34，headless）、`offline=True` 断网上下文、全新 clone/解压目录、无额外环境变量与本地缓存。fresh clone 复核（`git clone --depth 1` 到新目录）：`manifest --check`、`generate.py --check`、`make_design.py --check` 与 `python -m pytest -q` 均通过（41 passed）；原文与顶层目录树见 `evidence/tests.txt` 末尾。Linux / macOS、Firefox / WebKit、真机未实跑（见 `SOURCES.md` §5）。
